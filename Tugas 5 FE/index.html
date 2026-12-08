@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harga Paket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Pilih Paket yang Sesuai</h1>
+      <p>Hemat 20% dengan berlangganan tahunan.</p>
+
+      <!-- Toggle Bulanan / Tahunan (bisa diakses keyboard) -->
+      <div class="toggle-group" role="group" aria-label="Pilih periode penagihan">
+        <button id="btnBulanan" type="button" class="toggle-btn aktif" aria-pressed="true">Bulanan</button>
+        <button id="btnTahunan" type="button" class="toggle-btn" aria-pressed="false">Tahunan (Hemat 20%)</button>
+      </div>
+    </header>
+
+    <!-- Pesan konfirmasi paket yang dipilih -->
+    <div id="pesanPilihan" class="konfirmasi tersembunyi" role="status" aria-live="polite"></div>
+
+    <!-- Grid Kartu Paket (CSS Grid murni) -->
+    <section class="grid-paket">
+      <!-- Paket Basic -->
+      <article class="kartu">
+        <h2>Basic</h2>
+        <p class="harga" data-bulanan="50000">Rp 50.000 <span>/ bulan</span></p>
+        <p class="info-tahunan"></p>
+        <ul class="fitur">
+          <li>1 pengguna</li>
+          <li>5 proyek</li>
+          <li>Dukungan email</li>
+        </ul>
+        <button type="button" class="btn-pilih" data-paket="Basic">Pilih Paket</button>
+      </article>
+
+      <!-- Paket Pro (Paling Populer) -->
+      <article class="kartu populer">
+        <span class="badge">Paling Populer</span>
+        <h2>Pro</h2>
+        <p class="harga" data-bulanan="120000">Rp 120.000 <span>/ bulan</span></p>
+        <p class="info-tahunan"></p>
+        <ul class="fitur">
+          <li>5 pengguna</li>
+          <li>Proyek tanpa batas</li>
+          <li>Dukungan prioritas</li>
+        </ul>
+        <button type="button" class="btn-pilih" data-paket="Pro">Pilih Paket</button>
+      </article>
+
+      <!-- Paket Bisnis -->
+      <article class="kartu">
+        <h2>Bisnis</h2>
+        <p class="harga" data-bulanan="300000">Rp 300.000 <span>/ bulan</span></p>
+        <p class="info-tahunan"></p>
+        <ul class="fitur">
+          <li>Pengguna tanpa batas</li>
+          <li>Proyek tanpa batas</li>
+          <li>Dukungan 24 jam</li>
+        </ul>
+        <button type="button" class="btn-pilih" data-paket="Bisnis">Pilih Paket</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

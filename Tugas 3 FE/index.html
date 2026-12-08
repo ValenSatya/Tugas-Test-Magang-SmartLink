@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang Belanja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6 min-h-screen">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl font-bold mb-4">Keranjang Belanja</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <!-- Daftar Barang -->
+      <div class="md:col-span-2 space-y-3">
+        <div id="daftarBarang" class="space-y-3"></div>
+
+        <!-- Keadaan Kosong -->
+        <div id="keranjangKosong" class="hidden bg-white border rounded-xl p-8 text-center">
+          <p class="font-medium text-gray-700">Keranjang belanja kamu masih kosong.</p>
+          <p class="text-sm text-gray-500 mt-1">Tambahkan barang atau muat ulang data contoh untuk mencoba.</p>
+          <button id="btnResetKeranjang" class="mt-4 px-4 py-2 text-sm bg-blue-600 text-white rounded-lg">
+            Muat Keranjang Awal
+          </button>
+        </div>
+      </div>
+
+      <!-- Rincian Pembayaran -->
+      <div id="rincianPembayaran" class="bg-white border rounded-xl p-5 shadow-sm space-y-3">
+        <h2 class="font-bold text-lg border-b pb-2">Rincian Pembayaran</h2>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Subtotal</span>
+          <span id="teksSubtotal" class="font-medium">Rp 0</span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Diskon (10%)</span>
+          <span id="teksDiskon" class="font-medium text-green-600">Rp 0</span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Ongkos Kirim</span>
+          <span id="teksOngkir" class="font-medium">Rp 0</span>
+        </div>
+
+        <div class="flex justify-between text-base font-bold border-t pt-3">
+          <span>Total Bayar</span>
+          <span id="teksTotal" class="text-blue-600">Rp 0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

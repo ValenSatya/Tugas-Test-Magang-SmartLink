@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Pendaftaran Bertahap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md bg-white rounded-2xl border p-6 shadow-sm">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-xl font-bold">Pendaftaran</h1>
+      <span id="indikatorLangkah" class="text-sm font-medium text-white bg-black px-3 py-1 rounded-full">
+
+        Langkah 1/3
+      </span>
+    </div>
+
+    <form id="formPendaftaran" novalidate>
+      <!-- Langkah 1: Data Diri -->
+      <div id="langkah1" class="space-y-4">
+        <div>
+          <label for="nama" class="block text-sm font-medium mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+          <input id="nama" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <p id="errorNama" class="text-xs text-red-600 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">Email <span class="text-red-500">*</span></label>
+          <input id="email" type="email" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <p id="errorEmail" class="text-xs text-red-600 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="telepon" class="block text-sm font-medium mb-1">Nomor Telepon <span class="text-red-500">*</span></label>
+          <input id="telepon" type="text" placeholder="081234567890" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <p id="errorTelepon" class="text-xs text-red-600 mt-1 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Langkah 2: Alamat -->
+      <div id="langkah2" class="space-y-4 hidden">
+        <div>
+          <label for="kota" class="block text-sm font-medium mb-1">Kota <span class="text-red-500">*</span></label>
+          <input id="kota" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <p id="errorKota" class="text-xs text-red-600 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="kodePos" class="block text-sm font-medium mb-1">Kode Pos <span class="text-red-500">*</span></label>
+          <input id="kodePos" type="text" placeholder="65145" class="w-full border rounded-lg px-3 py-2 text-sm" />
+          <p id="errorKodePos" class="text-xs text-red-600 mt-1 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Langkah 3: Ringkasan -->
+      <div id="langkah3" class="space-y-3 hidden">
+        <p class="text-sm text-gray-600">Periksa kembali data kamu sebelum dikirim:</p>
+        <div id="isiRingkasan" class="bg-gray-50 border rounded-lg p-4 text-sm space-y-1"></div>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button id="btnKembali" type="button" class="px-4 py-2 text-sm border rounded-lg hidden">
+          Kembali
+        </button>
+        <button id="btnLanjut" type="submit" class="ml-auto px-6 py-2 text-sm bg-black text-white rounded-lg">
+          Lanjut
+        </button>
+      </div>
+    </form>
+
+    <div id="hasilSukses" class="hidden space-y-3">
+      <p class="text-green-700 font-semibold">Pendaftaran berhasil dikirim!</p>
+      <pre id="outputJson" class="bg-gray-900 text-green-300 text-xs p-4 rounded-lg overflow-x-auto"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
