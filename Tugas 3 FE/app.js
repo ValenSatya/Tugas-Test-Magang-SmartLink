@@ -6,7 +6,7 @@ const dataAwal = [
 
 const KUNCI_STORAGE = "keranjang_belanja_fe3";
 
-// Ambil data dari localStorage; jika belum pernah ada, pakai dataAwal
+// Ambil data keranjang dari localStorage, jika tidak ada pakai dataAwal
 function muatKeranjang() {
   const tersimpan = localStorage.getItem(KUNCI_STORAGE);
   if (tersimpan !== null) {

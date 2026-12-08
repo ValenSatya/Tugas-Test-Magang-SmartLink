@@ -1,6 +1,6 @@
 const fs = require("fs");
 
-// Fungsi bantu: membaca 1 baris log dan mengubahnya jadi objek data
+// membaca 1 baris log dan mengubahnya jadi objek data
 // Jika baris rusak/tidak sesuai format, kembalikan null
 function parseBarisLog(baris) {
   const bagian = baris.trim().split(" ");
@@ -38,7 +38,6 @@ try {
 
 const barisList = isiFile.trim().split("\n");
 
-// Siapkan wadah untuk menampung hasil hitungan
 let barisValid = 0;
 let barisTidakValid = 0;
 const status = { "2xx": 0, "4xx": 0, "5xx": 0 };

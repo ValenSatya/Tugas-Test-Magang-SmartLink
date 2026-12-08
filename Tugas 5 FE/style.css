@@ -79,7 +79,7 @@ button:focus-visible {
   display: none;
 }
 
-/* Tata letak responsif: Ponsel (1 kolom) */
+/* responsif jika di hp */
 .grid-paket {
   display: grid;
   grid-template-columns: 1fr;
@@ -93,7 +93,7 @@ button:focus-visible {
   }
 }
 
-/* Desktop (1024px ke atas): 3 kartu sejajar */
+/* Desktop pakai 3 kartu sejajar */
 @media (min-width: 1024px) {
   .grid-paket {
     grid-template-columns: repeat(3, 1fr);
@@ -111,7 +111,7 @@ button:focus-visible {
   position: relative;
 }
 
-/* Paket Pro lebih menonjol */
+/* Paket Pro */
 .kartu.populer {
   border: 2px solid #1d4ed8;
   box-shadow: 0 10px 25px rgba(29, 78, 216, 0.12);

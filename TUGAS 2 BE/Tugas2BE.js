@@ -21,7 +21,7 @@ function convertJam(totalMenit) {
     return `${jam}:${menit}`;
 }
 
-
+// buat function untuk mendeteksi jadwal bentrok dan mencari slot kosong
 function deteksiBentrok(pemesanan) {
     const bentrok = [];
 

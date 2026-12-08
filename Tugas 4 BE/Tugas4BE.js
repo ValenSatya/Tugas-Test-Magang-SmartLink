@@ -7,6 +7,7 @@ const riwayatTransaksi = [
   { id: 6, tipe: "KELUAR", barang: "Kopi", jumlah: 5 },
 ];
 
+// Fungsi untuk menampilkan angka dengan format ribuan
 function formatAngka(angka) {
     return angka.toLocaleString("id-ID");
 }
@@ -14,6 +15,7 @@ function formatAngka(angka) {
 const rakGudang = {};
 let totalHpp = 0;
 
+// Proses setiap transaksi
 for (const trx of riwayatTransaksi) {
     if (!rakGudang[trx.barang]) {
         rakGudang[trx.barang] = [];

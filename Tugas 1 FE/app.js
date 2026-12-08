@@ -1,4 +1,4 @@
-// 1. Data Produk & Format Rupiah
+// Data Produk & Format Rupiah
 const daftarProduk = [
   { id: 1, nama: "Kemeja Flanel", kategori: "fashion", harga: 150000, rating: 4.5 },
   { id: 2, nama: "Sepatu Lari", kategori: "olahraga", harga: 450000, rating: 4.8 },
@@ -10,7 +10,7 @@ const daftarProduk = [
 
 const formatRupiah = (angka) => "Rp " + angka.toLocaleString("id-ID");
 
-// 2. Hubungkan ke Elemen HTML (sesuai id di index.html)
+// Ambil elemen HTML
 const inputCari = document.getElementById("inputCari");
 const pilihKategori = document.getElementById("pilihKategori");
 const pilihUrutan = document.getElementById("pilihUrutan");
@@ -19,7 +19,7 @@ const wadahProduk = document.getElementById("daftarProduk");
 const pesanKosong = document.getElementById("pesanKosong");
 const tombolReset = document.getElementById("tombolReset");
 
-// 3. Fungsi Utama: Filter -> Urutkan -> Tampilkan ke Layar
+// Fungsi utama untuk menampilkan produk sesuai filter
 function tampilkanProduk() {
   const kata = inputCari.value.trim().toLowerCase();
   const kategori = pilihKategori.value;

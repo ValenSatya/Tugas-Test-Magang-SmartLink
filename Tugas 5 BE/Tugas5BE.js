@@ -7,6 +7,7 @@ app.use(express.json());
 
 const penyimpananUrl = new Map();
 
+ // Fungsi untuk membuat kode unik 6 karakter
 function buatKodeUnik() {
     const karakter = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     let kode = '';
@@ -22,9 +23,11 @@ function buatKodeUnik() {
     return kode;
 }
 
+// Endpoint untuk membuat URL pendek
 app.post('/shorten', (req, res) => {
     const {url, kadaluarsa_menit, maks_klik} = req.body;
 
+    // Validasi URL
     if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
         return res.status(400).json({error: 'URL tidak valid'});
     }
@@ -32,9 +35,10 @@ app.post('/shorten', (req, res) => {
     const kode = buatKodeUnik();
     const sekarang = new Date();
 
+    // Hitung tanggal kadaluarsa jika diberikan
     const kadaluarsaPada = kadaluarsa_menit ? new Date(sekarang.getTime() + kadaluarsa_menit * 60000) : null;
 
-    penyimpananUrl.set(kode, {
+    penyimpananUrl.set(kode, { // Simpan data URL pendek
         kode,
         url_asli: url,
         jumlah_klik: 0,
@@ -49,10 +53,11 @@ app.post('/shorten', (req, res) => {
     });
 });
 
+// Endpoint untuk mendapatkan statistik URL pendek
 app.get("/:kode/stats", (req, res) => {
     const data = penyimpananUrl.get(req.params.kode);
 
-    if (!data) {
+    if (!data) { // Jika kode tidak ditemukan, kembalikan 404
         return res.status(404).json({error: 'Kode tidak ditemukan'});
     }
 
@@ -63,12 +68,17 @@ app.get("/:kode/stats", (req, res) => {
     });
 });
 
+// Endpoint untuk mengakses URL pendek
 app.get("/:kode", (req, res) => {
+    
     const data = penyimpananUrl.get(req.params.kode);
 
+    // Jika kode tidak ditemukan, kembalikan 404
     if (!data) {
         return res.status(404).json({error: 'Kode tidak ditemukan'});
     }
+    
+    // Cek apakah URL sudah kadaluarsa atau sudah mencapai batas klik
 
     if (data.kadaluarsa_pada && new Date() > data.kadaluarsa_pada) {
         return res.status(410).json({error: 'URL telah kadaluarsa'});
