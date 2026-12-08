@@ -23,20 +23,21 @@ for (const trx of riwayatTransaksi) {
 
     const antrianBatch = rakGudang[trx.barang];
 
-    // barang masuk
+    // barang masuk akan di taruh di antrian belakang
 
     if (trx.tipe == "MASUK") {
         antrianBatch.push({ jumlah: trx.jumlah, harga: trx.harga });
         continue;
     }
 
-    // barang keluar
-
+    // barang keluar akan di ambil dari batch terdepan lalu hitung hpp
+    // jika batch depan habis, hapus dari antrian
     if (trx.tipe == "KELUAR") {
         let stokTersedia = 0;
         for (const batch of antrianBatch) {
             stokTersedia += batch.jumlah;
         }
+        // Cek apakah stok cukup untuk transaksi keluar
 
         if (trx.jumlah > stokTersedia) {
             console.log(`Stok tidak cukup untuk barang ${trx.barang} (tersedia: ${stokTersedia}, diminta: ${trx.jumlah})`);
