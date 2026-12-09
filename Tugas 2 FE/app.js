@@ -100,7 +100,7 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  // Langkah 3: tampilkan pesan sukses dan data JSON
+  // tampilkan pesan sukses dan data JSON
   const dataKirim = {
     nama: document.getElementById("nama").value.trim(),
     email: document.getElementById("email").value.trim(),
